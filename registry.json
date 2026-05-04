@@ -1,0 +1,100 @@
+{
+  "name": "kaaro",
+  "version": "1",
+  "url": "https://github.com/karx/kaaroSkills",
+  "description": "kaaro personal skill registry for Claude Code and agent tooling",
+  "linked": [],
+  "skills": [
+    {
+      "name": "visualize-seed",
+      "version": "1.0.0",
+      "description": "Generate standalone HTML visualizers from a document or concept seed",
+      "invocation": "/visualize-seed",
+      "argumentHint": "[seed-path-or-concept]",
+      "entry": "skills/visualize-seed/SKILL.md",
+      "tools": ["Read", "Write", "WebFetch", "WebSearch"],
+      "tags": ["visualization", "html", "d3", "dashboard"],
+      "dependencies": [],
+      "platforms": ["claude-code"],
+      "scope": "global"
+    },
+    {
+      "name": "web-seo",
+      "version": "1.0.0",
+      "description": "Add or audit SEO, Open Graph, Twitter Cards, JSON-LD, PWA manifest for any web project",
+      "invocation": "/web-seo",
+      "argumentHint": "",
+      "entry": "skills/web-seo/SKILL.md",
+      "tools": ["Read", "Write", "Glob"],
+      "tags": ["seo", "web", "meta", "pwa"],
+      "dependencies": [],
+      "platforms": ["claude-code"],
+      "scope": "global"
+    },
+    {
+      "name": "visualize",
+      "version": "1.0.0",
+      "description": "Encode markdown documents into kaaroViewer intelligence brief JSON files with nodes, edges, story beats, and insights",
+      "invocation": "/visualize",
+      "argumentHint": "[document-path]",
+      "entry": "skills/visualize/SKILL.md",
+      "tools": ["Read", "Write"],
+      "tags": ["visualization", "kaaroViewer", "knowledge-graph", "json"],
+      "dependencies": [],
+      "platforms": ["claude-code"],
+      "scope": "project"
+    },
+    {
+      "name": "excalidraw-generate",
+      "version": "1.0.0",
+      "description": "Generate .excalidraw scene files from natural language descriptions using @kaaro/core builders",
+      "invocation": "/excalidraw-generate",
+      "argumentHint": "[description]",
+      "entry": "skills/excalidraw-generate/SKILL.md",
+      "tools": ["Read", "Write", "Bash"],
+      "tags": ["excalidraw", "diagram", "visualization"],
+      "dependencies": [],
+      "platforms": ["claude-code"],
+      "scope": "project"
+    },
+    {
+      "name": "excalidraw-library",
+      "version": "1.0.0",
+      "description": "Manage Excalidraw library files — bundle and validate .excalidrawlib packages",
+      "invocation": "/excalidraw-library",
+      "argumentHint": "",
+      "entry": "skills/excalidraw-library/SKILL.md",
+      "tools": ["Read", "Write", "Bash"],
+      "tags": ["excalidraw", "library"],
+      "dependencies": [],
+      "platforms": ["claude-code"],
+      "scope": "project"
+    },
+    {
+      "name": "excalidraw-new-library",
+      "version": "1.0.0",
+      "description": "Scaffold a new Excalidraw library workspace with starter items and metadata",
+      "invocation": "/excalidraw-new-library",
+      "argumentHint": "[library-name]",
+      "entry": "skills/excalidraw-new-library/SKILL.md",
+      "tools": ["Read", "Write"],
+      "tags": ["excalidraw", "library", "scaffold"],
+      "dependencies": [],
+      "platforms": ["claude-code"],
+      "scope": "project"
+    },
+    {
+      "name": "kaaro-percussion",
+      "version": "1.0.0",
+      "description": "Build and extend KaaroPercussion — a gamified percussion training web app",
+      "invocation": "/kaaro-percussion",
+      "argumentHint": "",
+      "entry": "skills/kaaro-percussion/SKILL.md",
+      "tools": ["Read", "Write", "Bash"],
+      "tags": ["audio", "game", "web-app", "percussion"],
+      "dependencies": [],
+      "platforms": ["claude-code"],
+      "scope": "project"
+    }
+  ]
+}

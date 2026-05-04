@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kaaroSkills</title>
+  <style>
+    :root {
+      --bg:       #0d0d0d;
+      --bg2:      #141414;
+      --bg3:      #1c1c1c;
+      --border:   #252525;
+      --text:     #e2e2e2;
+      --dim:      #555;
+      --muted:    #333;
+      --accent:   #00d4aa;
+      --accentbg: #00d4aa18;
+      --amber:    #f0b429;
+      --red:      #e55;
+      --green:    #4caf84;
+      --blue:     #4aa8ff;
+      --purple:   #a78bfa;
+      --mono:     'SF Mono','Fira Code','Cascadia Code',monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ───────────────────────────────────────────────────────── */
+    aside {
+      width: 220px;
+      min-width: 220px;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .logo {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo h1 { font-size: 13px; color: var(--accent); letter-spacing: .06em; }
+    .logo p  { color: var(--dim); font-size: 11px; margin-top: 2px; }
+
+    .sb-section { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    .sb-label {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .sb-search {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 8px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      outline: none;
+    }
+    .sb-search:focus { border-color: var(--accent); }
+    .sb-search::placeholder { color: var(--muted); }
+
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 1px;
+    }
+    .filter-btn:hover { background: var(--bg3); color: var(--text); }
+    .filter-btn.active { background: var(--accentbg); color: var(--accent); }
+    .filter-btn .count {
+      margin-left: auto;
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--bg3);
+      border-radius: 8px;
+      padding: 0 5px;
+    }
+    .filter-btn.active .count { color: var(--accent); background: var(--accentbg); }
+
+    .reg-item { padding: 4px 0; }
+    .reg-name { font-size: 12px; color: var(--text); }
+    .reg-url  { font-size: 10px; color: var(--muted); }
+    .reg-count { font-size: 10px; color: var(--accent); }
+    .reg-err  { font-size: 10px; color: var(--red); }
+
+    /* ── Main ──────────────────────────────────────────────────────────── */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .toolbar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--dim);
+    }
+    .grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+      align-content: start;
+    }
+    .empty { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); }
+
+    /* ── Cards ─────────────────────────────────────────────────────────── */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color .12s, background .12s;
+    }
+    .card:hover  { border-color: var(--accent); background: var(--bg3); }
+    .card.active { border-color: var(--accent); }
+
+    .card-top { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+    .card-name { color: var(--text); font-size: 13px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .badge {
+      flex-shrink: 0;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .bg-global   { background: #0f2a1f; color: var(--green); }
+    .bg-project  { background: #0f1f2e; color: var(--blue); }
+    .bg-command  { background: #1e1030; color: var(--purple); }
+    .bg-registry { background: var(--bg3); color: var(--dim); }
+
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .dot-clean     { background: var(--green); }
+    .dot-modified  { background: var(--amber); }
+    .dot-untracked { background: var(--muted); }
+
+    .inv-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .inv-row span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .inv-hint { color: var(--dim); }
+    .copy-btn {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 10px;
+      font-family: var(--mono);
+      padding: 0;
+    }
+    .copy-btn:hover { color: var(--accent); }
+
+    .card-desc { color: var(--dim); font-size: 11px; line-height: 1.5; margin-bottom: 7px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 3px; }
+    .tool  { padding: 1px 5px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; font-size: 10px; color: var(--muted); }
+
+    /* ── Detail panel ──────────────────────────────────────────────────── */
+    .detail {
+      width: 420px;
+      min-width: 420px;
+      background: var(--bg2);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: width .15s;
+    }
+    .detail.closed { width: 0; min-width: 0; border: none; }
+
+    .detail-hdr {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .detail-inv {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .detail-inv span { flex: 1; }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 1px; }
+    .meta-lbl  { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+    .meta-val  { font-size: 11px; color: var(--dim); }
+
+    .detail-body { flex: 1; overflow-y: auto; padding: 14px; }
+
+    /* ── Markdown ──────────────────────────────────────────────────────── */
+    .md h1 { font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 5px; margin: 0 0 12px; }
+    .md h2 { font-size: 12px; color: var(--accent); margin: 14px 0 6px; letter-spacing: .04em; }
+    .md h3 { font-size: 12px; color: var(--dim); margin: 10px 0 5px; }
+    .md p  { color: var(--dim); font-size: 12px; margin-bottom: 9px; }
+    .md ul, .md ol { padding-left: 18px; margin-bottom: 9px; }
+    .md li { color: var(--dim); font-size: 12px; margin-bottom: 2px; }
+    .md code { background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: 1px 4px; font-size: 11px; color: var(--amber); font-family: var(--mono); }
+    .md pre { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 10px; overflow-x: auto; margin-bottom: 10px; }
+    .md pre code { background: none; border: none; padding: 0; color: var(--dim); font-size: 11px; }
+    .md hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+    .md strong { color: var(--text); }
+    .md table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 11px; }
+    .md th, .md td { border: 1px solid var(--border); padding: 5px 8px; }
+    .md th { background: var(--bg); color: var(--dim); }
+    .md td { color: var(--dim); }
+    .md blockquote { border-left: 2px solid var(--accent); padding-left: 10px; margin: 8px 0; color: var(--dim); font-size: 12px; }
+
+    /* ── Scrollbars ─────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  </style>
+</head>
+<body>
+<aside>
+  <div class="logo">
+    <h1>⬡ kaaroSkills</h1>
+    <p id="meta-line">loading...</p>
+  </div>
+
+  <div class="sb-section">
+    <label class="sb-label">Search</label>
+    <input id="search" class="sb-search" placeholder="filter...">
+  </div>
+
+  <div class="sb-section">
+    <label class="sb-label">Scope</label>
+    <button class="filter-btn active" data-scope="all">All <span class="count" id="cnt-all">–</span></button>
+    <button class="filter-btn" data-scope="global">Global <span class="count" id="cnt-global">–</span></button>
+    <button class="filter-btn" data-scope="project">Project <span class="count" id="cnt-project">–</span></button>
+    <button class="filter-btn" data-scope="command">Commands <span class="count" id="cnt-command">–</span></button>
+  </div>
+
+  <div class="sb-section">
+    <label class="sb-label">Status</label>
+    <button class="filter-btn active" data-status="all">All</button>
+    <button class="filter-btn" data-status="clean">✓ Synced</button>
+    <button class="filter-btn" data-status="modified">~ Modified</button>
+    <button class="filter-btn" data-status="untracked">? Untracked</button>
+  </div>
+
+  <div class="sb-section">
+    <label class="sb-label">Registries</label>
+    <div id="reg-list"></div>
+  </div>
+</aside>
+
+<main>
+  <div class="toolbar">
+    <span id="toolbar-stats">–</span>
+  </div>
+  <div class="grid" id="grid">
+    <div class="empty">Loading...</div>
+  </div>
+</main>
+
+<div class="detail closed" id="detail">
+  <div class="detail-hdr">
+    <div class="detail-title" id="d-name"></div>
+    <div class="detail-inv">
+      <span id="d-inv"></span>
+      <button class="copy-btn" id="d-copy">copy</button>
+    </div>
+  </div>
+  <div class="detail-meta" id="d-meta"></div>
+  <div class="detail-body md" id="d-body"></div>
+</div>
+
+<script>
+let ALL = [], active = null, scopeF = 'all', statusF = 'all', q = '';
+
+// ── Tiny markdown renderer ────────────────────────────────────────────────────
+function md(src) {
+  if (!src) return '';
+  // Strip YAML frontmatter
+  src = src.replace(/^---[\s\S]*?---\n?/, '');
+  // Code blocks first (before inline code)
+  src = src.replace(/```[\w]*\n([\s\S]*?)```/g, (_, c) =>
+    `<pre><code>${esc(c)}</code></pre>`);
+  // Inline code
+  src = src.replace(/`([^`\n]+)`/g, (_, c) => `<code>${esc(c)}</code>`);
+  // Headers
+  src = src.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  src = src.replace(/^## (.+)$/gm,  '<h2>$1</h2>');
+  src = src.replace(/^# (.+)$/gm,   '<h1>$1</h1>');
+  // Bold
+  src = src.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // HR
+  src = src.replace(/^---$/gm, '<hr>');
+  // Blockquote
+  src = src.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
+  // Unordered list
+  src = src.replace(/((?:^[-*] .+\n?)+)/gm, m =>
+    '<ul>' + m.replace(/^[-*] (.+)$/gm, '<li>$1</li>') + '</ul>');
+  // Ordered list
+  src = src.replace(/((?:^\d+\. .+\n?)+)/gm, m =>
+    '<ol>' + m.replace(/^\d+\. (.+)$/gm, '<li>$1</li>') + '</ol>');
+  // Paragraphs
+  src = src.replace(/^(?!<[a-z])(.+)$/gm, '<p>$1</p>');
+  return src;
+}
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function copy(text, btn) {
+  navigator.clipboard.writeText(text).catch(() => {});
+  const orig = btn.textContent;
+  btn.textContent = 'copied!';
+  btn.style.color = 'var(--accent)';
+  setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 1200);
+}
+
+function dotClass(s) {
+  return s === 'clean' ? 'dot-clean' : s === 'modified' ? 'dot-modified' : 'dot-untracked';
+}
+function badgeClass(scope) {
+  return { global: 'bg-global', project: 'bg-project', command: 'bg-command' }[scope] || 'bg-registry';
+}
+function badgeText(scope) {
+  return { global: 'global', project: 'project', command: 'cmd' }[scope] || 'registry';
+}
+
+// ── Card rendering ────────────────────────────────────────────────────────────
+function renderCard(s) {
+  const inv = s.invocation || `/${s.name}`;
+  const hint = s.argumentHint ? ` <span class="inv-hint">${s.argumentHint}</span>` : '';
+  const tools = (s.tools || []).slice(0, 4);
+  const more  = s.tools?.length > 4 ? `<span class="tool">+${s.tools.length - 4}</span>` : '';
+  const toolHtml = tools.length ? `<div class="tools">${tools.map(t => `<span class="tool">${t}</span>`).join('')}${more}</div>` : '';
+
+  return `<div class="card" data-name="${s.name}" onclick="select('${s.name}')">
+    <div class="card-top">
+      <div class="dot ${dotClass(s.gitStatus || 'untracked')}"></div>
+      <div class="card-name" title="${s.name}">${s.name}</div>
+      <span class="badge ${badgeClass(s.scope)}">${badgeText(s.scope)}</span>
+    </div>
+    <div class="inv-row">
+      <span>${inv}${hint}</span>
+      <button class="copy-btn" onclick="event.stopPropagation();copy('${inv}',this)">copy</button>
+    </div>
+    <div class="card-desc">${s.description || ''}</div>
+    ${toolHtml}
+  </div>`;
+}
+
+// ── Filtering ─────────────────────────────────────────────────────────────────
+function filtered() {
+  return ALL.filter(s => {
+    if (scopeF !== 'all' && s.scope !== scopeF) return false;
+    if (statusF !== 'all' && (s.gitStatus || 'untracked') !== statusF) return false;
+    if (q) {
+      const lq = q.toLowerCase();
+      return s.name.toLowerCase().includes(lq) ||
+             (s.description||'').toLowerCase().includes(lq) ||
+             (s.invocation||'').toLowerCase().includes(lq);
+    }
+    return true;
+  });
+}
+
+function renderGrid() {
+  const items = filtered();
+  document.getElementById('toolbar-stats').textContent =
+    `${items.length} of ${ALL.length} skills shown`;
+
+  // Update scope counts
+  ['global','project','command'].forEach(sc => {
+    document.getElementById('cnt-' + sc).textContent =
+      ALL.filter(s => s.scope === sc).length;
+  });
+  document.getElementById('cnt-all').textContent = ALL.length;
+
+  const grid = document.getElementById('grid');
+  if (!items.length) { grid.innerHTML = '<div class="empty">No skills match</div>'; return; }
+  grid.innerHTML = items.map(renderCard).join('');
+  if (active) {
+    const el = grid.querySelector(`[data-name="${active.name}"]`);
+    if (el) el.classList.add('active');
+  }
+}
+
+// ── Detail panel ──────────────────────────────────────────────────────────────
+function select(name) {
+  active = ALL.find(s => s.name === name);
+  if (!active) return;
+
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  const card = document.querySelector(`[data-name="${name}"]`);
+  if (card) card.classList.add('active');
+
+  const panel = document.getElementById('detail');
+  panel.classList.remove('closed');
+
+  const inv = active.invocation || `/${active.name}`;
+  const fullInv = active.argumentHint ? `${inv} ${active.argumentHint}` : inv;
+  document.getElementById('d-name').textContent = active.name;
+  document.getElementById('d-inv').textContent  = fullInv;
+  document.getElementById('d-copy').onclick = () =>
+    copy(fullInv, document.getElementById('d-copy'));
+
+  const meta = [
+    active.scope   && `<div class="meta-item"><span class="meta-lbl">Scope</span><span class="meta-val">${active.scope}</span></div>`,
+    active.version && `<div class="meta-item"><span class="meta-lbl">Version</span><span class="meta-val">${active.version}</span></div>`,
+    active.gitStatus && `<div class="meta-item"><span class="meta-lbl">Git</span><span class="meta-val">${active.gitStatus}</span></div>`,
+    active.tools?.length && `<div class="meta-item"><span class="meta-lbl">Tools</span><span class="meta-val">${active.tools.join(', ')}</span></div>`,
+  ].filter(Boolean).join('');
+  document.getElementById('d-meta').innerHTML = meta;
+
+  document.getElementById('d-body').innerHTML = active.content
+    ? md(active.content)
+    : `<p style="color:var(--muted)">No content. Install skill to view full prompt.</p>`;
+}
+
+// ── Filters wiring ────────────────────────────────────────────────────────────
+document.querySelectorAll('[data-scope]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-scope]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  scopeF = btn.dataset.scope;
+  renderGrid();
+}));
+
+document.querySelectorAll('[data-status]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-status]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  statusF = btn.dataset.status;
+  renderGrid();
+}));
+
+document.getElementById('search').addEventListener('input', e => {
+  q = e.target.value;
+  renderGrid();
+});
+
+// Close detail on Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { document.getElementById('detail').classList.add('closed'); active = null; renderGrid(); }
+});
+
+// ── Bootstrap ─────────────────────────────────────────────────────────────────
+async function init() {
+  try {
+    const res  = await fetch('/api/skills');
+    const data = await res.json();
+    ALL = data.skills || [];
+
+    document.getElementById('meta-line').textContent =
+      `${ALL.length} skills · ${(data.registries||[]).length} registries`;
+
+    document.getElementById('reg-list').innerHTML = (data.registries || []).map(r => `
+      <div class="reg-item">
+        <div class="reg-name">${r.name}${r.primary ? ' <span style="color:var(--accent)">●</span>' : ''}</div>
+        <div class="reg-url">${(r.url||'').replace('https://','').slice(0,32)}</div>
+        ${r.manifest
+          ? `<div class="reg-count">${r.manifest.skills?.length||0} skills</div>`
+          : `<div class="reg-err">unavailable</div>`}
+      </div>`).join('');
+
+    renderGrid();
+  } catch (e) {
+    document.getElementById('grid').innerHTML =
+      `<div class="empty" style="color:var(--red)">Failed to load: ${e.message}</div>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

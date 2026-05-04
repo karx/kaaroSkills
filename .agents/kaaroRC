@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "registries": [
+    {
+      "name": "kaaro",
+      "url": "https://github.com/karx/kaaroSkills",
+      "primary": true
+    }
+  ],
+  "linked": [],
+  "skillPaths": {
+    "global": "~/.claude/skills",
+    "project": ".claude/skills"
+  }
+}
