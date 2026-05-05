@@ -18,24 +18,24 @@ async function editCommand(name, options) {
   const editor = process.env.EDITOR || process.env.VISUAL
     || (process.platform === 'win32' ? 'notepad' : 'vi');
 
-  console.log(chalk.dim(`Opening in ${editor}...`));
+  console.error(chalk.dim(`Opening in ${editor}...`));
   spawnSync(editor, [skill.entryPath], { stdio: 'inherit', shell: true });
 
   if (options.noCommit) return;
 
   if (!isTracked(skill.entryPath)) {
-    console.log(chalk.yellow(`\n  Note: ${name} is not in a git repo — changes saved, not committed`));
+    console.error(chalk.yellow(`\n  Note: ${name} is not in a git repo — changes saved, not committed`));
     return;
   }
 
   if (getFileStatus(skill.entryPath) !== 'modified') {
-    console.log(chalk.dim('\n  No changes detected.'));
+    console.error(chalk.dim('\n  No changes detected.'));
     return;
   }
 
   try {
     commitFile(skill.entryPath, `skill(${name}): update SKILL.md`);
-    console.log(chalk.green(`\n  ✓ Committed`));
+    console.error(chalk.green(`\n  ✓ Committed`));
   } catch (e) {
     console.error(chalk.red(`\n  ✗ Commit failed — stage and commit manually`));
     console.error(chalk.dim(`    ${e.message}`));

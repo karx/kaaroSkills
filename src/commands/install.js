@@ -40,12 +40,12 @@ async function installOne(skill, registry, rc, scope) {
   fs.mkdirSync(targetDir, { recursive: true });
   const content = await fetchText(`${base}/${skill.entry}`);
   fs.writeFileSync(path.join(targetDir, 'SKILL.md'), content);
-  console.log(chalk.green(`  ✓ ${skill.name} → ${targetDir}`));
+  console.error(chalk.green(`  ✓ ${skill.name} → ${targetDir}`));
 }
 
 async function installCommand(name, options) {
   const rc = loadRC();
-  console.log(`\nResolving ${chalk.white(name)}...`);
+  console.error(`\nResolving ${chalk.white(name)}...`);
 
   const result = await resolveSkill(name, rc);
   if (!result) {
@@ -57,20 +57,20 @@ async function installCommand(name, options) {
   const deps = await resolveDependencies(skill, rc);
   const plan = [...deps, { skill, registry }];
 
-  console.log(`\nWill install:`);
+  console.error(`\nWill install:`);
   for (const item of plan) {
     const s = item.skill;
     const label = item === plan[plan.length - 1] ? '   ' : chalk.dim('dep');
-    console.log(`  ${label} ${s.name}@${s.version || 'latest'}`);
+    console.error(`  ${label} ${s.name}@${s.version || 'latest'}`);
   }
-  console.log('');
+  console.error('');
 
   const scope = options.global ? 'global' : 'project';
   for (const item of plan) await installOne(item.skill, item.registry, rc, scope);
 
-  console.log(chalk.bold(`\n✓ Invoke with: ${chalk.cyan(skill.invocation || '/' + skill.name)}`));
-  if (skill.argumentHint) console.log(chalk.dim(`  Usage: ${skill.invocation} ${skill.argumentHint}`));
-  console.log('');
+  console.error(chalk.bold(`\n✓ Invoke with: ${chalk.cyan(skill.invocation || '/' + skill.name)}`));
+  if (skill.argumentHint) console.error(chalk.dim(`  Usage: ${skill.invocation} ${skill.argumentHint}`));
+  console.error('');
 }
 
 module.exports = { installCommand };

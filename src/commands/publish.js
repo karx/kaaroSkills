@@ -42,15 +42,15 @@ async function publishCommand(skillPath) {
     platforms: ['claude-code'],
   };
 
-  console.log(chalk.bold(`\nPublishing ${chalk.white(skillName)} to ${chalk.white(primary.name)}`));
-  console.log(chalk.dim(`Registry: ${primary.url}\n`));
-  console.log(chalk.dim('Steps:'));
-  console.log(`  1. Copy ${chalk.cyan(skillDir)} → registry repo's ${chalk.cyan('skills/' + skillName + '/')}`);
-  console.log(`  2. Add entry below to ${chalk.cyan('registry.json → skills[]')}`);
-  console.log(`  3. Commit and push\n`);
-  console.log(chalk.bold('registry.json entry:'));
-  console.log(JSON.stringify(entry, null, 2));
-  console.log('');
+  console.error(chalk.bold(`\nPublishing ${chalk.white(skillName)} to ${chalk.white(primary.name)}`));
+  console.error(chalk.dim(`Registry: ${primary.url}\n`));
+  console.error(chalk.dim('Steps:'));
+  console.error(`  1. Copy ${chalk.cyan(skillDir)} → registry repo's ${chalk.cyan('skills/' + skillName + '/')}`);
+  console.error(`  2. Add entry below to ${chalk.cyan('registry.json → skills[]')}`);
+  console.error(`  3. Commit and push\n`);
+  console.error(chalk.bold('registry.json entry:'));
+  process.stdout.write(Buffer.from(JSON.stringify(entry, null, 2) + '\n', 'utf8'));
+  console.error('');
 }
 
 module.exports = { publishCommand };

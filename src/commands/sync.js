@@ -33,7 +33,7 @@ async function syncCommand(name) {
   for (const skill of targets) {
     const result = await resolveSkill(skill.name, rc);
     if (!result) {
-      console.log(chalk.dim(`  ${skill.name}: not in registry, skipping`));
+      console.error(chalk.dim(`  ${skill.name}: not in registry, skipping`));
       continue;
     }
     const { skill: rs, registry } = result;
@@ -41,7 +41,7 @@ async function syncCommand(name) {
     try {
       const content = await fetchText(url);
       fs.writeFileSync(skill.entryPath, content);
-      console.log(chalk.green(`  ✓ synced ${skill.name}`));
+      console.error(chalk.green(`  ✓ synced ${skill.name}`));
     } catch (e) {
       console.error(chalk.red(`  ✗ ${skill.name}: ${e.message}`));
     }

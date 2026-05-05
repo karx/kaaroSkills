@@ -56,10 +56,10 @@ async function initCommand(name, options) {
   fs.mkdirSync(targetDir, { recursive: true });
   fs.writeFileSync(path.join(targetDir, 'SKILL.md'), TEMPLATE(name));
 
-  console.log(chalk.green(`\n✓ Created: ${name}`));
-  console.log(chalk.dim(`  Path:    ${targetDir}`));
-  console.log(chalk.dim(`  Invoke:  /${name}`));
-  console.log(`\n  Next: ${chalk.cyan(`skill edit ${name}`)}\n`);
+  console.error(chalk.green(`\n✓ Created: ${name}`));
+  console.error(chalk.dim(`  Path:    ${targetDir}`));
+  console.error(chalk.dim(`  Invoke:  /${name}`));
+  console.error(`\n  Next: ${chalk.cyan(`skill edit ${name}`)}\n`);
 }
 
 module.exports = { initCommand };
