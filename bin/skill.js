@@ -14,6 +14,8 @@ const { statusCommand }   = require('../src/commands/status');
 const { syncCommand }     = require('../src/commands/sync');
 const { publishCommand }  = require('../src/commands/publish');
 const { registryListCommand, registryAddCommand, registryRemoveCommand } = require('../src/commands/registry');
+const { evalCommand }   = require('../src/commands/eval');
+const { scoreCommand }  = require('../src/commands/score');
 
 program
   .name('skill')
@@ -93,5 +95,19 @@ reg.command('remove <name>')
   .description('Remove a registry by name')
   .option('--project', 'Remove from project .agents/kaaroRC')
   .action(registryRemoveCommand);
+
+program
+  .command('eval')
+  .description('Run spec compliance eval — SPEC.md v0.2 vs implementation')
+  .option('--json', 'Output results as JSON')
+  .action(evalCommand);
+
+program
+  .command('score [name]')
+  .description('Score skills against spec, registry, and (optionally) session data')
+  .option('--detail',           'Show per-issue breakdown under each skill')
+  .option('--json',             'Output as JSON')
+  .option('--sessions <path>',  'Path to sessions-data.json from kaaroSessions (enables Tool Hygiene + Usage Health)')
+  .action(scoreCommand);
 
 program.parse();
