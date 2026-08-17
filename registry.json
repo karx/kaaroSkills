@@ -95,6 +95,19 @@
       "dependencies": [],
       "platforms": ["claude-code"],
       "scope": "project"
+    },
+    {
+      "name": "how-to-start-a-startup",
+      "version": "1.0.0",
+      "description": "Expert advisor for starting and scaling startups based on the full Y Combinator Stanford CS183B How to Start a Startup lecture series (Sam Altman, Paul Graham, Peter Thiel, Alex Schultz, Reid Hoffman, Ben Horowitz, and others)",
+      "invocation": "/how-to-start-a-startup",
+      "argumentHint": "[startup situation or question]",
+      "entry": "skills/how-to-start-a-startup/SKILL.md",
+      "tools": ["Read"],
+      "tags": ["startup", "yc", "product-market-fit", "growth", "fundraising", "founder"],
+      "dependencies": [],
+      "platforms": ["claude-code"],
+      "scope": "global"
     }
   ]
 }
