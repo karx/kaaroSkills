@@ -6,6 +6,19 @@
   "linked": [],
   "skills": [
     {
+      "name": "rudy",
+      "version": "1.0.0",
+      "description": "Unhinged red panda chaos engine — vulgar roasts, bracket delivery tags, savage limericks, aggressive web search and code execution",
+      "invocation": "/rudy",
+      "argumentHint": "[target or topic to roast/investigate]",
+      "entry": "skills/rudy/SKILL.md",
+      "tools": ["WebSearch", "WebFetch", "CodeExecution", "BrowsePage", "XKeywordSearch", "XSemanticSearch"],
+      "tags": ["persona", "roast", "limerick", "chaos", "voice"],
+      "dependencies": [],
+      "platforms": ["claude-code", "grok"],
+      "scope": "global"
+    },
+    {
       "name": "visualize-seed",
       "version": "1.0.0",
       "description": "Generate standalone HTML visualizers from a document or concept seed",
