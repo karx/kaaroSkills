@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "id": "kaaro-viewer",
+    "title": "kaaroViewer: A Self-Governing Spatial Intelligence Platform",
+    "subtitle": "From open-world NER to personalized ontology — the architecture of knowledge drift prevention",
+    "source": "library/kaaro-viewer-2026.md",
+    "domain": "Knowledge Engineering",
+    "year": "2026",
+    "tags": [
+      "kaaroviewer",
+      "spatial-intelligence",
+      "knowledge-graph",
+      "ontology",
+      "llm",
+      "self-governance",
+      "visualization",
+      "three-js"
+    ],
+    "tone": "narrative"
+  },
+  "report_card": {
+    "summary": "kaaroViewer began as an open-world knowledge graph explorer powered by NER and SPARQL, but failed at the boundary of private knowledge with no Wikidata analog. LLMs fill that gap by encoding arbitrary text into the intelligence brief format — but unconstrained LLM freedom causes ontology drift across encodings. The three-part lock (validator + SOP + renderer) and Dream Loop are the current architectural answer to a problem that is named, partially constrained, and still being refined.",
+    "key_stats": [
+      "Library entries (2026): 9 ok · 0 degraded · 0 watch",
+      "Test suite: 168 passing",
+      "VALID_TYPES: 38 node types",
+      "VALID_RELS: 29 edge relationships",
+      "Dream Loop runs: 1 (reveals promoted from warning to error)",
+      "Alone-Time runs: 4 (library 3 degraded → 0 degraded)",
+      "Average edge density: 2.18 edges per node",
+      "Intelligence brief layers: 7 (meta, nodes, edges, story, insights, clusters, report_card)"
+    ],
+    "spine": [
+      "kaaro-viewer",
+      "personalized-ontology",
+      "intelligence-brief"
+    ],
+    "protagonists": [
+      "three-part-lock",
+      "dream-loop",
+      "alone-time-loop",
+      "visualize-skill"
+    ],
+    "antagonists": [
+      "ontology-drift",
+      "open-world-assumption"
+    ],
+    "themes": [
+      "ontology-maintenance",
+      "private-knowledge",
+      "self-governance",
+      "spatial-visualization",
+      "llm-encoding"
+    ]
+  },
+  "story": [
+    {
+      "id": "beat-1",
+      "title": "Knowledge Meets the Open World",
+      "node": "open-world-assumption",
+      "nodes": [
+        "open-world-assumption",
+        "opentapioca",
+        "wikidata",
+        "sparql"
+      ],
+      "narration": "The earliest kaaroViewer is built on an implicit assumption: knowledge worth visualizing exists in the open world. OpenTapioca matches text to Wikidata QIDs; SPARQL fetches structured facts — descriptions, images, linked identifiers. For public subjects, this works precisely because Wikidata already knows them. The system renders what it can look up.",
+      "tension": "low",
+      "focus": "foundation"
+    },
+    {
+      "id": "beat-2",
+      "title": "A-Frame and the First Spatial Canvas",
+      "node": "a-frame",
+      "nodes": [
+        "a-frame",
+        "webxr",
+        "kaaro-viewer"
+      ],
+      "narration": "The first rendering layer is A-Frame, a declarative WebXR framework. Public entities from Wikidata become primitives in a 3D scene. The canvas is functional but abstract — labels on geometric shapes. Spatial layout begins to suggest that geometry alone cannot carry meaning.",
+      "tension": "low",
+      "focus": "rendering"
+    },
+    {
+      "id": "beat-7",
+      "title": "The Three-Part Lock — Ontology Made Defensible",
+      "node": "three-part-lock",
+      "nodes": [
+        "three-part-lock",
+        "dream-loop",
+        "alone-time-loop",
+        "validator",
+        "sop-reference"
+      ],
+      "narration": "The three-part lock crystallizes: validator (canonical VALID_TYPES/VALID_RELS — 38 types, 29 rels), SOP reference (semantic + visual explanation), renderer (geometry/style switches) — all three must update atomically. The Dream Loop runs its first execution: the `reveals` relationship, repeatedly used from memory, is promoted from warning to blocking error. Across 4 Alone-Time runs, the library moves from 3 degraded entries to 9 ok · 0 watch · 0 degraded. The personalized ontology has its first defensible form.",
+      "tension": "climax",
+      "focus": "resolution"
+    }
+  ],
+  "insights": [
+    {
+      "id": "i1",
+      "title": "LLM-encoded ontologies drift irreversibly without atomic updates to all three lock components — validator, SOP, and renderer",
+      "body": "The freedom that makes LLMs useful for encoding private knowledge is the same freedom that causes ontology drift. Early library entries show edge density variance from 1.32 to 2.41 — not quality variance but ontological incoherence. The three-part lock prevents silent divergence: when the validator's vocabulary, the SOP's semantic rules, and the renderer's visual contract all agree, encoders produce consistent graphs. When they diverge, a single missing renderer branch creates visually anonymous nodes that no encoder can detect.",
+      "type": "warning",
+      "evidence": [
+        "ontology-drift",
+        "three-part-lock",
+        "validator",
+        "sop-reference"
+      ],
+      "severity": "high"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "c1",
+      "label": "Open-World Failure Space",
+      "color": "#e74c3c",
+      "nodes": [
+        "open-world-assumption",
+        "opentapioca",
+        "wikidata",
+        "sparql",
+        "private-knowledge-vault",
+        "ontology-drift"
+      ],
+      "description": "NER + Wikidata SPARQL works for public entities but fails on private knowledge vaults, producing ontology drift as LLMs fill the gap without constraints."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "kaaro-viewer",
+      "label": "kaaroViewer",
+      "type": "platform",
+      "tier": "spine",
+      "sentiment": "positive",
+      "description": "A browser-based spatial intelligence platform that transforms text documents into interactive 3D knowledge graphs. The central subject being encoded — a self-referential encoding of the system that performs encodings.",
+      "metrics": {
+        "Library entries": "9 ok · 0 degraded",
+        "Test suite": "168 passing",
+        "VALID_TYPES": "38",
+        "VALID_RELS": "29",
+        "Avg edge density": "2.18"
+      },
+      "wikidata": null,
+      "image": ""
+    },
+    {
+      "id": "personalized-ontology",
+      "label": "Personalized Ontology",
+      "type": "concept",
+      "tier": "spine",
+      "sentiment": "contested",
+      "description": "The project's central unsolved problem: maintaining a stable, evolvable vocabulary for encoding private knowledge that has no Wikidata analog. Contested because it is both the goal (desired) and the risk (LLM freedom causes drift).",
+      "metrics": {},
+      "wikidata": null,
+      "image": ""
+    },
+    {
+      "id": "intelligence-brief",
+      "label": "Intelligence Brief",
+      "type": "standard",
+      "tier": "spine",
+      "sentiment": "positive",
+      "description": "The system's lingua franca — a seven-layer JSON format (meta, nodes, edges, story, insights, clusters, report_card) that every encoding path produces and every canvas renderer consumes.",
+      "metrics": {
+        "Layers": "7"
+      },
+      "wikidata": null,
+      "image": ""
+    }
+  ],
+  "edges": [
+    {
+      "from": "opentapioca",
+      "to": "open-world-assumption",
+      "rel": "enables",
+      "label": "",
+      "weight": 3,
+      "directed": true
+    },
+    {
+      "from": "wikidata",
+      "to": "open-world-assumption",
+      "rel": "enables",
+      "label": "",
+      "weight": 3,
+      "directed": true
+    },
+    {
+      "from": "sparql",
+      "to": "open-world-assumption",
+      "rel": "enables",
+      "label": "",
+      "weight": 3,
+      "directed": true
+    }
+  ]
+}
